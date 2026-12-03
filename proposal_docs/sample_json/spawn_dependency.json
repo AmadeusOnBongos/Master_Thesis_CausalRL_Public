@@ -1,0 +1,39 @@
+{
+    "variables": {
+        "trash": {
+            "equation": "U_trash",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "green",
+            "instances": 5,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "trash + 1"
+            },
+            "spawn_dependency": null
+        },
+        "gold": {
+            "equation": "U_gold",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "yellow",
+            "instances": 5,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "gold + 1"
+            },
+            "spawn_dependency": {
+                "with": "trash",
+                "vicinity": 3
+            }
+        }
+    }
+}

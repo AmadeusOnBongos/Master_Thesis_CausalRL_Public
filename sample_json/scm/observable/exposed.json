@@ -1,0 +1,92 @@
+{
+    "variables": {
+        "key": {
+            "equation": "U_key",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [3, 6],
+            "object_type": "Key",
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "key + 1"
+            },
+            "spawn_dependency": null
+        },
+        "trap": {
+            "equation": "U_trap",
+            "observable": true,
+            "intervenable": false,
+            "type": "global"
+        },
+        "door": {
+            "equation": "U_door",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [5, 6],
+            "object_type": "Door",
+            "is_locked": true,
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "(door + key) if trap > 0 else -1 * (door + key)"
+            },
+            "spawn_dependency": null
+        },
+        "goal": {
+            "equation": "U_goal",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [8, 8],
+            "object_type": "Goal",
+            "color": "green",
+            "instances": 1,
+            "interaction": {
+                "trigger": "view",
+                "effect": "goal + door"
+            },
+            "spawn_dependency": null
+        },
+        "R": {
+            "equation": "goal",
+            "observable": false,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_key": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_trap": {
+            "distribution": "uniform",
+            "low": -1,
+            "high": 1
+        },
+        "U_door": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_goal": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_R": {
+            "distribution": "constant",
+            "value": 0
+        }
+    },
+    "interventions": {
+        "do_key": null,
+        "do_trap": null,
+        "do_door": null,
+        "do_goal": null,
+        "do_R": null
+    }
+}

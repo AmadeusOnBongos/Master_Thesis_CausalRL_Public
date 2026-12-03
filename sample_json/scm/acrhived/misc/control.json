@@ -1,0 +1,20 @@
+{
+  "variables": {
+    "R": {
+      "equation": "U_R",
+      "observable": false,
+      "intervenable": false,
+      "type": "global"
+    }
+  },
+  "noise": {
+    "U_R": {
+      "distribution": "constant",
+      "value": 0
+    }
+  },
+  "interventions": {
+    "do_R": null
+  }
+}
+  

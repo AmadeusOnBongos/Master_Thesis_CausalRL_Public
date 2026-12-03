@@ -1,0 +1,28 @@
+{
+  "variables": {
+    "A": {
+      "equation": "U_A",
+      "observable": false,
+      "intervenable": false,
+      "type": "global"
+    },
+    "B": {
+      "equation": "2 * A + U_B",
+      "observable": true,
+      "intervenable": false,
+      "type": "global"
+    },
+    "C": {
+      "equation": "3 * A + U_C",
+      "observable": true,
+      "intervenable": false,
+      "type": "global"
+    },
+    "R": {
+      "equation": "B + C + U_R",
+      "observable": true,
+      "intervenable": false,
+      "type": "global"
+    }
+  }
+}

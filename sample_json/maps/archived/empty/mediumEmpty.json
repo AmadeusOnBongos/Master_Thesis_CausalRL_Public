@@ -1,0 +1,9 @@
+{
+    "map":{
+        "width": 20,
+        "height": 20,
+        "agent_start_pos": [1, 1],
+        "agent_start_dir": 0,
+        "agent_view_size": 9
+    }
+}

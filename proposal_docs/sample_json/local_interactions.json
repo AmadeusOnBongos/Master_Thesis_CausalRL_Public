@@ -1,0 +1,36 @@
+{
+    "variables": {
+        "trash": {
+            "equation": "U_trash",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "green",
+            "instances": 10,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "trash + 1"
+            },
+            "spawn_dependency": null
+        },
+        "bronze": {
+            "equation": "U_bronze",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "purple",
+            "instances": 5,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "bronze + 1"
+            },
+            "spawn_dependency": null
+        }
+    }
+}

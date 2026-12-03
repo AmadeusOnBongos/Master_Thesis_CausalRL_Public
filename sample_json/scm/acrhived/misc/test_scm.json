@@ -1,0 +1,120 @@
+{
+    "variables": {
+        "A": {
+            "equation": "U_A",
+            "observable": true,
+            "intervenable": false,
+            "interventions": {
+                "range": [0, 10]
+            },
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Ball",
+            "color": "yellow",
+            "instances": 2,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "2 * A"
+            },
+            "spawn_dependency": null
+        },
+        "B": {
+            "equation": "np.random.choice([1, 0], p=[0.5, 0.5]) * A",
+            "observable": false,
+            "intervenable": true,
+            "interventions": {
+                "range": [0, 4]
+            },
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Ball",
+            "color": "blue",
+            "instances": 2,
+            "interaction": {
+                "trigger": "view",
+                "effect": "B / 2"
+            },
+            "spawn_dependency": null
+        },
+        "C": {
+            "equation": "(1 - B) * A",
+            "observable": true,
+            "intervenable": true,
+            "interventions": {
+                "range": [0, 4]
+            },
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "color": "purple",
+            "instances": 1,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "C - 1"
+            },
+            "spawn_dependency": null
+        },
+        "D": {
+            "equation": "B + 2 * C + U_D",
+            "observable": false,
+            "intervenable": false,
+            "type": "global"
+        },
+        "E": {
+            "equation": "U_E",
+            "observable": true,
+            "intervenable": true,
+            "interventions": {
+                "range": [0, 5]
+            },
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Key",
+            "color": "red",
+            "instances": 2,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "E + 1"
+            },
+            "spawn_dependency": {
+                "with": "A",
+                "vicinity": 1
+            }
+        },
+        "R": {
+            "equation": "3 * D + U_R",
+            "observable": true,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_A": {
+            "distribution": "constant",
+            "value": 1
+        },
+        "U_D": {
+            "distribution": "normal",
+            "mean": 0,
+            "std": 1
+        },
+        "U_E": {
+            "distribution": "normal",
+            "mean": 1,
+            "std": 2
+        },
+        "U_R": {
+            "distribution": "uniform",
+            "low": -2,
+            "high": 2
+        }
+    },
+    "interventions": {
+        "do_A": null,
+        "do_B": null,
+        "do_C": null,
+        "do_D": null,
+        "do_E": null,
+        "do_R": null
+    }
+}

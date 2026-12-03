@@ -1,0 +1,45 @@
+Introduction:
+- Causality in RL (same as seminar)
+- Challenges with Causal RL benchmarking (same as seminar)
+- Case study: Causal World (same as seminar)
+- Case study: select one from the thesis writeup
+- Solution
+- Project scope minigrid
+ 
+
+Framework Design:
+Could do this similar to the seminar, but I feel like that'll make this section way too long.
+Instead should we just list all the features, describing them, and then show the overall framework (maybe animating it piece by piece so it's easier to follow)?
+Basically, I think approaching this section as a step by step implementation journey is unnecessary and makes the final talk way too bloated.
+
+- Abstract description of the solution 
+- Incorporating SCMs into Gymnasium, adding a causal layer on top, active in the step function 
+- Causal context, what’s in it, how it’s calculated 
+- Causal reward, what it is, how it affects the final reward 
+- Extended observation and action spaces, intervention actions
+- Local interactions 
+- Local correlation (now called spatial dependency)
+- Details of advantages by explicitly incorporating SCMs
+- Final framework diagram
+- Training pipeline (don't think the model demo and manual demo are relevant for this talk)
+
+
+Experiments & Evaluation:
+
+- Preface with the fact that the training accuracy isn’t that important, our project is mostly about the framework 
+- List all different experiments and their results –-> different case studies
+- Talk about results from experiments, what they mean 
+- How successful were we in doing what we set out to do 
+
+
+Limitations
+ 
+
+Future Work
+
+- Improved reward formulation
+- Flexible object generation
+- Controlling object interactions
+- v2
+- Systematic benchamrking
+

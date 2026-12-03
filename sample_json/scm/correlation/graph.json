@@ -1,0 +1,74 @@
+{
+    "variables": {
+        "market": {
+            "equation": "U_market",
+            "observable": false,
+            "intervenable": false,
+            "type": "global"
+        },
+        "bronze": {
+            "equation": "U_bronze",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "purple",
+            "instances": 10,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "bronze + 1"
+            },
+            "spawn_dependency": null
+        },
+        "silver": {
+            "equation": "U_silver",
+            "observable": false,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "is_locked": true,
+            "color": "blue",
+            "instances": 10,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "silver + 1"
+            },
+            "spawn_dependency": null
+        },
+        "R": {
+            "equation": "market * bronze + 3 * market * silver + U_R",
+            "observable": false,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_market": {
+            "distribution": "uniform",
+            "low": 0,
+            "high": 5
+        },
+        "U_bronze": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_silver": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_R": {
+            "distribution": "constant",
+            "value": 0
+        }
+    },
+    "interventions": {
+        "do_market": null,
+        "do_bronze": null,
+        "do_silver": null,
+        "do_R": null
+    }
+}

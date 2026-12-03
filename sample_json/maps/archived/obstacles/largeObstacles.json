@@ -1,0 +1,13 @@
+{
+    "map":{
+        "width": 30,
+        "height": 30,
+        "agent_start_pos": [1, 1],
+        "agent_start_dir": 0,
+        "agent_view_size": 11,
+        "random_obstacles": {
+            "color": "yellow",
+            "amount": 90
+        }
+    }
+}

@@ -1,0 +1,115 @@
+{
+    "variables": {
+        "key": {
+            "equation": "U_key",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [3, 6],
+            "object_type": "Key",
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "key + 1"
+            },
+            "spawn_dependency": null
+        },
+        "confounder": {
+            "equation": "U_confounder",
+            "observable": false,
+            "intervenable": false,
+            "type": "global"
+        },
+        "door": {
+            "equation": "U_door",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [5, 6],
+            "object_type": "Door",
+            "is_locked": true,
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "door + key"
+            },
+            "spawn_dependency": null
+        },
+        "goal": {
+            "equation": "U_goal",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": [8, 8],
+            "object_type": "Goal",
+            "color": "green",
+            "instances": 1,
+            "interaction": {
+                "trigger": "view",
+                "effect": "goal + door + confounder"
+            },
+            "spawn_dependency": null
+        },
+        "ball": {
+            "equation": "U_ball",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Ball",
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "view",
+                "effect": "ball + confounder"
+            },
+            "spawn_dependency": {
+                "with": "goal",
+                "vicinity": 2
+            }
+        },
+        "R": {
+            "equation": "goal",
+            "observable": true,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_key": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_confounder": {
+            "distribution": "normal",
+            "mean": 0,
+            "std": 1
+        },
+        "U_door": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_goal": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_ball": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_R": {
+            "distribution": "constant",
+            "value": 0
+        }
+    },
+    "interventions": {
+        "do_key": null,
+        "do_door": null,
+        "do_confounder": null,
+        "do_goal": null,
+        "do_ball": null,
+        "do_R": null
+    }
+}

@@ -1,0 +1,37 @@
+{
+  "variables": {
+    "A": {
+      "equation": "U_A",
+      "observable": true,
+      "intervenable": false,
+      "type": "global"
+    },
+    "B": {
+      "equation": "2 * A + U_B",
+      "observable": true,
+      "intervenable": true,
+      "interventions": {
+          "range": [0, 4]
+      },
+      "type": "global"
+    },
+    "R": {
+      "equation": "A + B + U_R",
+      "observable": true,
+      "intervenable": false,
+      "type": "global"
+    }
+  },
+  "noise": {
+    "U_A": {
+      "distribution": "normal", "mean": 0, "std": 1
+    },
+    "U_B": {
+      "distribution": "uniform", "high": 1, "low": -1
+    },
+    "U_R": {
+      "distribution": "constant", "value": 0
+    }
+  }
+}
+  

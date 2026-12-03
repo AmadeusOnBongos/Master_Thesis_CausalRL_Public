@@ -1,0 +1,80 @@
+{
+    "variables": {
+        "key": {
+            "equation": "U_key",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Key",
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "pickup",
+                "effect": "key + 1"
+            },
+            "spawn_dependency": null
+        },
+        "door": {
+            "equation": "key + U_door",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Door",
+            "is_locked": true,
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "door + 1"
+            },
+            "spawn_dependency": null
+        },
+        "goal": {
+            "equation": "door + U_goal",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Goal",
+            "color": "green",
+            "instances": 1,
+            "interaction": {
+                "trigger": "view",
+                "effect": "goal + 1"
+            },
+            "spawn_dependency": null
+        },
+        "R": {
+            "equation": "goal",
+            "observable": true,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_key": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_door": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_goal": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_R": {
+            "distribution": "constant",
+            "value": 0
+        }
+    },
+    "interventions": {
+        "do_key": null,
+        "do_door": null,
+        "do_goal": null,
+        "do_R": null
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "map":{
+        "width": 20,
+        "height": 20,
+        "agent_start_pos": [1, 1],
+        "agent_start_dir": 0,
+        "agent_view_size": 9,
+        "goal_pos": [18, 1],
+        "walls": [
+            [10, 1], [10, 2], [10, 3], [10, 4], [10, 5], [10, 6], [10, 7], [10, 8], [10, 9], [10, 10], [10, 11], [10, 12], [10, 13], [10, 14], [10, 15], [10, 17], [10, 18],
+            [11, 10], [12, 10], [14, 10], [15, 10], [16, 10], [17, 10], [18, 10]
+        ],
+        "fixed_objects": [
+            {"type": "Door", "color": "blue", "position": [10, 16], "is_locked": true},
+            {"type": "Key", "color": "blue", "position": [3, 7]},
+            {"type": "Door", "color": "red", "position": [13, 10], "is_locked": true},
+            {"type": "Key", "color": "red", "position": [17, 18]}
+        ]
+    }
+}

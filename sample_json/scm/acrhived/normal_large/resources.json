@@ -1,0 +1,107 @@
+{
+    "variables": {
+        "trash": {
+            "equation": "U_trash",
+            "observable": true,
+            "intervenable": true,
+            "interventions": {
+                "range": [0, 4]
+            },
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "green",
+            "instances": 10,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "trash + 1"
+            },
+            "spawn_dependency": null
+        },
+        "bronze": {
+            "equation": "U_bronze",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "purple",
+            "instances": 5,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "bronze + 1"
+            },
+            "spawn_dependency": null
+        },
+        "silver": {
+            "equation": "U_silver",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "is_locked": true,
+            "color": "blue",
+            "instances": 3,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "silver + 1"
+            },
+            "spawn_dependency": null
+        },
+        "gold": {
+            "equation": "U_gold",
+            "observable": true,
+            "intervenable": false,
+            "type": "local",
+            "spawn_pos": null,
+            "object_type": "Box",
+            "contains": null,
+            "color": "yellow",
+            "instances": 1,
+            "interaction": {
+                "trigger": "toggle",
+                "effect": "gold + 1"
+            },
+            "spawn_dependency": null
+        },
+        "R": {
+            "equation": "bronze + 3 * silver + 5 * gold + U_R - trash",
+            "observable": true,
+            "intervenable": false,
+            "type": "global"
+        }
+    },
+    "noise": {
+        "U_trash": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_bronze": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_silver": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_gold": {
+            "distribution": "constant",
+            "value": 0
+        },
+        "U_R": {
+            "distribution": "constant",
+            "value": 0
+        }
+    },
+    "interventions": {
+        "do_trash": null,
+        "do_bronze": null,
+        "do_silver": null,
+        "do_gold": null,
+        "do_R": null
+    }
+}
